@@ -1,5 +1,3 @@
-# src/wallet.py
-
 class Wallet:
     def __init__(self, owner, balance=0):
         if not isinstance(owner, str) or not owner:

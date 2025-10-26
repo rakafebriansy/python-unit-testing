@@ -1,4 +1,3 @@
-# tests/test_wallet.py
 import pytest
 from wallet import Wallet
 
