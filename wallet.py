@@ -18,14 +18,17 @@ class Wallet:
         self.balance += amount
         print(f"Berhasil top up wallet {self.owner} sebesar {amount}")
         return self.balance
-
-    def withdraw(self):
-        if self.balance <= 0:
+    
+    def withdraw(self, amount):
+        if not isinstance(amount, (int, float)):
+            raise TypeError("Jumlah penarikan harus berupa angka")
+        if amount <= 0:
+            raise ValueError("Jumlah penarikan harus lebih dari 0")
+        if amount > self.balance:
             raise ValueError("Saldo tidak cukup")
-        amount = self.balance
-        self.balance = 0
-        print(f"Berhasil withdraw wallet {self.owner} sebesar {amount}")
-        return amount
+        self.balance -= amount
+        print(f"Berhasil withdraw wallet {self.owner} sebesar {amount}, sisa saldo saat ini adalah {self.balance}")
+        return self.balance
 
     def transfer(self, target_wallet, amount):
         if not isinstance(target_wallet, Wallet):
