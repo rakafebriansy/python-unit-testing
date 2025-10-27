@@ -1,5 +1,4 @@
 import unittest
-from unittest.mock import patch
 from wallet import Wallet
 
 class TestWallet(unittest.TestCase):
