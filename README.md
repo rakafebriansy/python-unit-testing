@@ -8,4 +8,7 @@ venv\Scripts\activate
 source venv/bin/activate
 
 # Jalankan test
+python -m unittest discover -s unittest_test -p "test_*.py" -v
+
+# Jalankan test dari pytest
 pytest -v

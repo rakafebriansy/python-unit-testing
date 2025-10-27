@@ -6,7 +6,7 @@ class Wallet:
             raise ValueError("Saldo awal harus berupa angka >= 0")
         self.owner = owner
         self.balance = balance
-        print(f"Berhasil membuat wallet {owner}")
+        # print(f"Berhasil membuat wallet {owner}")
 
     def top_up(self, amount):
         if not isinstance(amount, (int, float)):
@@ -14,7 +14,7 @@ class Wallet:
         if amount <= 0:
             raise ValueError("Jumlah top up harus lebih dari 0")
         self.balance += amount
-        print(f"Berhasil top up wallet {self.owner} sebesar {amount}")
+        # print(f"Berhasil top up wallet {self.owner} sebesar {amount}")
         return self.balance
     
     def withdraw(self, amount):
@@ -25,7 +25,7 @@ class Wallet:
         if amount > self.balance:
             raise ValueError("Saldo tidak cukup")
         self.balance -= amount
-        print(f"Berhasil withdraw wallet {self.owner} sebesar {amount}, sisa saldo saat ini adalah {self.balance}")
+        # print(f"Berhasil withdraw wallet {self.owner} sebesar {amount}, sisa saldo saat ini adalah {self.balance}")
         return self.balance
 
     def transfer(self, target_wallet, amount):
@@ -40,7 +40,7 @@ class Wallet:
 
         self.balance -= amount
         target_wallet.top_up(amount)
-        print(f"Berhasil transfer dari wallet {self.owner} ke wallet {target_wallet.owner} sebesar {amount}")
+        # print(f"Berhasil transfer dari wallet {self.owner} ke wallet {target_wallet.owner} sebesar {amount}")
         return True
 
     def get_balance(self):
